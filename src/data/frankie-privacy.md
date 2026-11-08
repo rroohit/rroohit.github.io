@@ -1,7 +1,7 @@
 # Privacy Policy — Frankie
 
 
-**Last updated: 31 October 2026**
+**Last updated: 7 November 2026**
 
 Frankie ("the app", "we", "us") is a collection of everyday utility tools for Android and iOS,
 developed by the Sayro team. This policy explains what data the app does and does not handle.
@@ -25,6 +25,8 @@ Some tools never save what you enter, not even to History:
 - **Password Generator**: generated passwords are kept in memory only and never saved
 - **BMR & TDEE**: your age, sex, height, weight and activity level stay on that screen and are never
   saved or sent anywhere
+- **BMI & Ideal Weight**: your height, weight and sex stay on that screen and are never saved or sent
+  anywhere
 
 ## 2. Information stored on your device
 
