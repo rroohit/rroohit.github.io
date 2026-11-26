@@ -1,7 +1,7 @@
 # Privacy Policy — Frankie
 
 
-**Last updated: 7 November 2026**
+**Last updated: 26 November 2026**
 
 Frankie ("the app", "we", "us") is a collection of everyday utility tools for Android and iOS,
 developed by the Sayro team. This policy explains what data the app does and does not handle.
@@ -88,7 +88,7 @@ This data is used **only** to unlock Pro and to let you restore it. It is not us
 and is not sold. RevenueCat's handling of it is governed by the RevenueCat Privacy Policy
 (https://www.revenuecat.com/privacy).
 
-## 5. Exchange rates and QR scanning
+## 5. Exchange rates and QR codes
 
 Two tools use outside services:
 
@@ -108,6 +108,12 @@ Two tools use outside services:
 Camera images and photos are **never stored or uploaded**. The decoded result is saved to your
 History like other tools, except Wi-Fi passwords, which are never saved. Opening a scanned link,
 location or contact hands it to your browser, maps or contacts app.
+
+**QR Generator** makes codes on your device; nothing is sent anywhere. **Save image** adds the QR
+image to your device's photos: on Android it is saved to Pictures/Frankie without any permission; on
+iPhone, Frankie asks for **add-only** Photos access, which lets it add images but never see or read
+your photo library. **Share** hands the image to the app you choose. The code's content is saved to
+your History when you share, save or copy it, except Wi-Fi passwords, which are never saved.
 
 ## 6. Crash diagnostics (Firebase Crashlytics)
 
@@ -148,8 +154,8 @@ knowingly collect personal information from children.
 
 - **On-device data** is kept until you clear it in the app or uninstall Frankie.
 - **Account data** (Section 3) is kept until you delete your account.
-- **Deleting your account**: in the app, open the **Profile** tab, tap your name, then tap **Delete
-  account**. This permanently deletes your account, your profile photo, all of your backed-up data,
+- **Deleting your account**: in the app, open the **Profile** tab, scroll to the **Account**
+  section and tap **Delete account**. This permanently deletes your account, your profile photo, all of your backed-up data,
   and all Frankie data on that device, right away. If you used Sign in with Apple, Frankie also
   revokes its Sign in with Apple access. If you can't access the app, you can request deletion at
   https://rroohit.github.io/frankie/delete-account or by emailing **sayro.team@gmail.com** from the

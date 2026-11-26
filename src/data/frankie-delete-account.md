@@ -9,8 +9,9 @@ You only have an account if you chose to sign in. Frankie works without one.
 ## Delete your account in the app (fastest)
 
 1. Open Frankie and go to the **Profile** tab.
-2. Tap your name at the top to open your profile.
-3. Tap **Delete account** and confirm.
+2. Scroll to the **Account** section and tap **Delete account**. (On older versions of the app, tap
+   your name at the top first.)
+3. Confirm in the dialog.
 4. Confirm with the account you signed in with (Google, or Sign in with Apple on iPhone).
 
 Your account is deleted right away.
