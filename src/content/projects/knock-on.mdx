@@ -1,6 +1,6 @@
 ---
 title: 'Knock On — Puzzle Game'
-summary: 'A short-break puzzle game for Android and iOS: tap a block, knock the next one on, clear the board in par. 100 levels with measured difficulty in one Kotlin Multiplatform app with a fully shared Compose UI. No ads, no account, works offline.'
+summary: 'A short-break puzzle game for Android and iOS: tap a block, knock the next one on, clear the board in the fewest taps. 200 levels with measured difficulty in one Kotlin Multiplatform app with a fully shared Compose UI. No ads, no account, works offline.'
 role: 'Solo developer'
 period: '2026'
 tech: ['Kotlin Multiplatform', 'Compose Multiplatform', 'Kotlin Toolchain', 'Koin', 'DataStore', 'Navigation Compose', 'Coroutines', 'Flow', 'MVVM', 'Clean Architecture']
@@ -18,10 +18,11 @@ leave the board. One rule, learned in a tap, that later levels turn into real pl
 
 ## Product
 
-- **100 levels in 4 worlds** (Starter, Walls, Crowded, Big board), each with a par: clear it in par
-  for 3 stars.
+- **200 levels in 4 worlds of 50** (Starter, Walls, Crowded, Big board). Clear a level in the fewest
+  taps possible for 3 stars.
 - **Difficulty that's measured, not guessed**: each level is scored in "par bits", from the odds
-  that random tapping clears it in par, and each world's median climbs from 3.6 to 8.7 bits.
+  that random tapping clears it in the fewest taps, and each world's median climbs from 3.6 to 8.6
+  bits.
 - **Fair scoring**: undo and restart are free but every tap counts. A hint caps the level at 2 stars,
   and on a board that can no longer be cleared it rewinds to one that can.
 - **Feel**: a knocked block turns its arrow toward the way it's going before it slides, chain knocks
@@ -37,8 +38,9 @@ leave the board. One rule, learned in a tap, that later levels turn into real pl
   DataStore data layers, a design system, and one module per screen, wired with **Koin** and
   type-safe **Navigation Compose**.
 - **A breadth-first solver** checks every level when it loads (exact par, dead ends, optimal hints).
-  An offline generator and a report tool search, calibrate and bake the campaign.
-- **Sound synthesized in code**: all 12 effects are built from sine waves and filtered noise, with no
+  An offline generator and a report tool search, calibrate and bake the campaign. Baking only ever
+  adds levels, and rejects mirrored or rotated repeats, so a shipped level never changes.
+- **Sound synthesized in code**: all 14 effects are built from sine waves and filtered noise, with no
   audio files, and play through SoundPool on Android and AVAudioPlayer on iOS.
 - **One geometry for every icon**: a JVM tool draws the adaptive icon, iOS icon, splash and store
   art, including this cover, from the same shapes.

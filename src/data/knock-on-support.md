@@ -19,13 +19,13 @@ last block in a chain can leave the board. Clear every block to finish the level
 ## Frequently asked questions
 
 ### How do stars work?
-Every level has a par: the fewest taps that clear it. Clear it in par for 3 stars, within 2 taps of
-par for 2 stars, and in any number of taps for 1 star. The meter above the board shows the stars
-still on offer.
+Every level can be cleared in a fewest number of taps: the number after the slash above the board.
+Clear it in that many taps for 3 stars, with up to 2 taps more for 2 stars, and in any number of
+taps for 1 star. The meter above the board shows the stars still on offer.
 
 ### Do undo and restart give my taps back?
 No. They're free to use, but every tap counts, including taps you undo or restart away. That keeps
-3 stars meaning "solved in par".
+3 stars meaning "solved in the fewest taps".
 
 ### What does a hint cost?
 A hint makes the best next block glow. Using one limits that level to 2 stars. If the board can't be
@@ -36,7 +36,8 @@ The blocks left can't all leave the board any more. Tap **Undo** or **Restart**,
 to go back to a good spot.
 
 ### Can I skip a level?
-Yes. All 100 levels are open from the start. Tap **All levels** on Home, or tap a world.
+No. The 200 levels open in order: clearing a level opens the next one. You can replay any level
+you've opened from **All levels** on Home, or by tapping a world.
 
 ### How do I turn sound or vibration off?
 Tap the round profile icon at the top right of Home and use the **Sound** and **Vibration** switches.
