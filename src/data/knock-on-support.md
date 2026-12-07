@@ -44,18 +44,50 @@ Tap the round profile icon at the top right of Home and use the **Sound** and **
 In a level, the speaker button at the top turns sound on or off. On iPhone the silent switch also
 mutes the game, and on Android the game follows your media volume.
 
+### Do I need an account?
+No. You can play every level as a guest. Signing in is optional: it saves your stars to your account,
+so they're safe and you can play on another phone.
+
 ### Will my progress move to a new phone?
-Your stars are saved on your phone only; there's no account or sync. They come back if you restore a
-full device backup (Google backup on Android, iCloud on iPhone) on the new phone. Progress can't move
-between Android and iPhone.
+Sign in on both phones with the same account: open **Profile** (the round icon at the top right of
+Home) and tap **Continue with Google**, or **Continue with Apple** on iPhone. Your stars from both
+phones are combined, keeping your best on each level. Google works on Android and iPhone; Apple works
+on iPhone only, so to move between Android and iPhone, use Google.
+
+As a guest, your stars are saved on your phone only. They come back if you restore a full device
+backup (Google backup on Android, iCloud on iPhone) on a new phone of the same kind.
+
+### What happens when I sign out?
+Your stars stay in your account, and this phone starts again as a guest. If your account has Knock On
+Pro, you'll see ads on this phone until you sign in again. To get Pro back here, sign in again rather
+than tapping **Restore purchase**: restoring while signed out moves Pro from your account to this
+phone, and your other phones lose it.
+
+### How do I delete my account?
+In the game: **Profile → Account → Delete account**, then confirm with the account you signed in
+with. Your account and the stars saved in it are deleted straight away, and this phone starts again
+as a guest. Without the game, see [Delete your Knock On account](https://rroohit.github.io/knock-on/delete-account).
 
 ### How do I start over?
 On Home, scroll to the bottom and tap **Playtest log**, then **New tester**. This deletes your stars
-and play log on this device, and it can't be undone.
+and play log on this device, and it can't be undone. If you're signed in, sign out first: your account
+keeps your best stars, so they would come back.
 
-### Does Knock On have ads or purchases?
-No. There are no ads, no purchases and no account.
+### Does Knock On have ads?
+Yes, between levels. Once you've cleared a few levels, a full-screen ad sometimes appears after you
+finish one, never during a level. **Knock On Pro** is a one-time purchase that removes ads for good:
+tap **Go ad-free** in Profile.
+
+### I bought Pro. How do I get it on another phone?
+- **Signed in:** sign in with the same account. Pro comes with it, between Android and iPhone too if
+  you use Google.
+- **As a guest:** use the same Google Play or Apple account on the other phone, open **Profile** and
+  tap **Restore purchase**.
+
+Deleting your Knock On account doesn't cancel or refund Pro: it belongs to your Google Play or App
+Store account, and **Restore purchase** brings it back.
 
 ### Privacy
-See the [privacy policy](https://rroohit.github.io/knock-on/privacy). In short: the game works
-entirely on your device, and we don't collect any of your information.
+See the [privacy policy](https://rroohit.github.io/knock-on/privacy). In short: you can play as a
+guest without an account, ads are shown by Google, and if you sign in, your account keeps only your
+name, email address and best stars.
