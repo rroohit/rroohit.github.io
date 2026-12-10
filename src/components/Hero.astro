@@ -77,19 +77,22 @@ import Icon from './Icon.astro';
       </div>
     </div>
 
-    <div class="reveal relative mx-auto w-full max-w-xs lg:max-w-sm">
-      <div
-        class="absolute -inset-3 -z-10 rounded-[2rem] bg-gradient-to-tr from-[var(--accent)]/30 to-transparent blur-2xl"
-      >
+    <div class="portrait reveal relative isolate mx-auto w-full max-w-xs lg:max-w-sm">
+      <div class="portrait-glow-shell pointer-events-none absolute inset-0 -z-10" aria-hidden="true">
+        <div class="portrait-glow absolute inset-6 rounded-[1.5rem]"></div>
       </div>
-      <img
-        src="/img/rohit.jpg"
-        alt="Portrait of Rohit Chavan"
-        width="420"
-        height="520"
-        loading="eager"
-        class="aspect-[4/5] w-full rounded-[1.5rem] border border-[var(--border)] object-cover shadow-2xl"
-      />
+      <div
+        class="portrait-frame isolate overflow-hidden rounded-[1.5rem] border border-[var(--border)] shadow-2xl"
+      >
+        <img
+          src="/img/rohit.jpg"
+          alt="Portrait of Rohit Chavan"
+          width="420"
+          height="520"
+          loading="eager"
+          class="portrait-img block aspect-[4/5] w-full object-cover"
+        />
+      </div>
     </div>
   </div>
 
@@ -109,3 +112,93 @@ import Icon from './Icon.astro';
     </dl>
   </div>
 </section>
+
+<style>
+  /* Portrait: gentle float + breathing glow (motion only when the user allows it). */
+  .portrait {
+    --portrait-glow-strong: color-mix(in oklab, var(--accent) 45%, transparent);
+    --portrait-glow-soft: color-mix(in oklab, var(--color-accent-300) 35%, transparent);
+    --portrait-glow-lo: 0.55;
+    --portrait-glow-hi: 0.9;
+    --portrait-ease: cubic-bezier(0.45, 0, 0.55, 1);
+  }
+  :global(.dark) .portrait {
+    --portrait-glow-strong: color-mix(in oklab, var(--accent) 38%, transparent);
+    --portrait-glow-soft: color-mix(in oklab, var(--color-accent-500) 30%, transparent);
+    --portrait-glow-lo: 0.5;
+    --portrait-glow-hi: 0.8;
+  }
+
+  /* Soft glow painted once as a shadow (warmest bottom-left, like the old gradient);
+     only opacity/scale animate, so nothing is repainted per frame.
+     The element sits 24px (inset-6) inside the photo and the spread makes up for it:
+     a box-shadow's own box is a transparent hole, and when the glow scales up that hole
+     must stay hidden behind the photo or the page background shows as a ring. */
+  .portrait-glow {
+    box-shadow:
+      -14px 18px 64px 34px var(--portrait-glow-strong),
+      14px -14px 72px 24px var(--portrait-glow-soft);
+    opacity: 0.75; /* resting look (reduced motion / no JS) */
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    /* The frame stays put; only the photo inside it zooms in and out, toward the face. */
+    .portrait.is-visible .portrait-img {
+      transform-origin: 47% 25%;
+      animation: portrait-zoom 5s var(--portrait-ease) infinite;
+    }
+    .portrait.is-visible .portrait-glow {
+      animation: portrait-glow-breathe 5s var(--portrait-ease) infinite;
+    }
+    .portrait.is-paused .portrait-img,
+    .portrait.is-paused .portrait-glow {
+      animation-play-state: paused;
+    }
+  }
+
+  @media (hover: hover) and (prefers-reduced-motion: no-preference) {
+    .portrait-frame,
+    .portrait-glow-shell {
+      transition: scale 400ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .portrait:hover .portrait-frame {
+      scale: 1.015;
+    }
+    .portrait:hover .portrait-glow-shell {
+      scale: 1.06;
+    }
+  }
+
+  /* Never below 1, so the frame is always filled edge to edge. */
+  @keyframes portrait-zoom {
+    0%,
+    100% {
+      scale: 1;
+    }
+    50% {
+      scale: 1.06;
+    }
+  }
+
+  @keyframes portrait-glow-breathe {
+    0%,
+    100% {
+      opacity: var(--portrait-glow-lo);
+      scale: 1;
+    }
+    50% {
+      opacity: var(--portrait-glow-hi);
+      scale: 1.03;
+    }
+  }
+</style>
+
+<script>
+  // Pause the portrait loop while it's scrolled out of view (saves frames on a long page).
+  const portrait = document.querySelector<HTMLElement>('.portrait');
+  if (portrait && 'IntersectionObserver' in window) {
+    new IntersectionObserver(([entry]) => {
+      portrait.classList.toggle('is-paused', !entry.isIntersecting);
+    }).observe(portrait);
+  }
+</script>
