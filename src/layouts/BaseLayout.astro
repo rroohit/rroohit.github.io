@@ -4,6 +4,7 @@ import SEO from '@/components/SEO.astro';
 import Header from '@/components/Header.astro';
 import Footer from '@/components/Footer.astro';
 import Icon from '@/components/Icon.astro';
+import CursorGlow from '@/components/CursorGlow.astro';
 
 interface Props {
   title?: string;
@@ -49,6 +50,7 @@ const { title, description, image, article } = Astro.props;
       <slot />
     </main>
     <Footer />
+    <CursorGlow />
 
     <a
       href="#top"

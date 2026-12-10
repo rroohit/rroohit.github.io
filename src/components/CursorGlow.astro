@@ -1,0 +1,82 @@
+---
+// Soft orange spotlight that follows the mouse. Trial feature: remove this
+// component (and its line in BaseLayout.astro) to take it out entirely.
+---
+
+<div class="cursor-glow" aria-hidden="true"></div>
+
+<style>
+  .cursor-glow {
+    --cursor-glow-color: color-mix(in oklab, var(--accent) 20%, transparent);
+    --cursor-glow-size: 360px;
+    position: fixed;
+    top: 0;
+    left: 0;
+    z-index: 30; /* above page content, below the header (z-50) */
+    width: var(--cursor-glow-size);
+    height: var(--cursor-glow-size);
+    margin: calc(var(--cursor-glow-size) / -2) 0 0 calc(var(--cursor-glow-size) / -2);
+    border-radius: 9999px;
+    background: radial-gradient(closest-side, var(--cursor-glow-color), transparent);
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity 300ms ease;
+    display: none;
+  }
+  :global(.dark) .cursor-glow {
+    --cursor-glow-color: color-mix(in oklab, var(--accent) 26%, transparent);
+  }
+  /* Mouse / trackpad only: no point on touch screens. */
+  @media (hover: hover) and (pointer: fine) {
+    .cursor-glow {
+      display: block;
+    }
+  }
+  .cursor-glow.is-active {
+    opacity: 1;
+  }
+</style>
+
+<script>
+  const glow = document.querySelector<HTMLElement>('.cursor-glow');
+  const finePointer = window.matchMedia('(hover: hover) and (pointer: fine)');
+  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+
+  if (glow && finePointer.matches) {
+    let targetX = 0;
+    let targetY = 0;
+    let x = 0;
+    let y = 0;
+    let frame = 0;
+
+    const render = () => {
+      // Ease toward the pointer for a soft trailing feel; snap when motion is reduced.
+      const ease = reducedMotion.matches ? 1 : 0.2;
+      x += (targetX - x) * ease;
+      y += (targetY - y) * ease;
+      glow.style.transform = `translate3d(${x}px, ${y}px, 0)`;
+      frame = Math.abs(targetX - x) > 0.5 || Math.abs(targetY - y) > 0.5 ? requestAnimationFrame(render) : 0;
+    };
+
+    window.addEventListener(
+      'pointermove',
+      (e) => {
+        if (e.pointerType !== 'mouse') return;
+        targetX = e.clientX;
+        targetY = e.clientY;
+        if (!glow.classList.contains('is-active')) {
+          // First move (or re-entry): jump straight there, then fade in.
+          x = targetX;
+          y = targetY;
+          glow.classList.add('is-active');
+        }
+        if (!frame) frame = requestAnimationFrame(render);
+      },
+      { passive: true }
+    );
+
+    const hide = () => glow.classList.remove('is-active');
+    document.documentElement.addEventListener('mouseleave', hide);
+    window.addEventListener('blur', hide);
+  }
+</script>
