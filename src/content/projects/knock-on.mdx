@@ -1,13 +1,14 @@
 ---
 title: 'Knock On — Puzzle Game'
-summary: 'A short-break puzzle game for Android and iOS: tap a block, knock the next one on, clear the board in the fewest taps. 200 levels with measured difficulty in one Kotlin Multiplatform app with a fully shared Compose UI. No ads, no account, works offline.'
+summary: 'A short-break puzzle game for Android and iOS: tap a block, knock the next one on, clear the board in the fewest taps. 200 levels with measured difficulty in one Kotlin Multiplatform app with a fully shared Compose UI. Free with ads, a one-time Pro purchase to remove them, optional sign-in, and it plays offline.'
 role: 'Solo developer'
 period: '2026'
-tech: ['Kotlin Multiplatform', 'Compose Multiplatform', 'Kotlin Toolchain', 'Koin', 'DataStore', 'Navigation Compose', 'Coroutines', 'Flow', 'MVVM', 'Clean Architecture']
+tech: ['Kotlin Multiplatform', 'Compose Multiplatform', 'Kotlin Toolchain', 'Koin', 'DataStore', 'Navigation Compose', 'Coroutines', 'Flow', 'Ktor', 'Firebase Auth', 'Cloud Firestore', 'RevenueCat', 'Google AdMob', 'MVVM', 'Clean Architecture']
 featured: true
 order: 1
-status: 'in-progress'
-links: {}
+status: 'shipped'
+links:
+  playstore: 'https://play.google.com/store/apps/details?id=tech.sayro.knockon'
 cover: '../../assets/projects/knock-on.png'
 draft: false
 ---
@@ -27,8 +28,12 @@ leave the board. One rule, learned in a tap, that later levels turn into real pl
   and on a board that can no longer be cleared it rewinds to one that can.
 - **Feel**: a knocked block turns its arrow toward the way it's going before it slides, chain knocks
   climb a musical scale, and each moment has its own haptic.
-- **Privacy by design**: no ads, no account, no network access. See the
-  [privacy policy](/knock-on/privacy) and [support](/knock-on/support).
+- **Free, with an ad-free option**: now and then a full-screen ad between levels, never during one
+  and none in the first few levels. Google's consent form asks first where the law requires it, and
+  on iPhone Apple's tracking prompt. **Knock On Pro**, a one-time purchase, removes them.
+- **No account needed**: guests can play everything, offline. Signing in with Apple or Google is
+  optional and keeps your stars on every device. See the [privacy policy](/knock-on/privacy) and
+  [support](/knock-on/support).
 
 ## Engineering
 
@@ -42,7 +47,16 @@ leave the board. One rule, learned in a tap, that later levels turn into real pl
   adds levels, and rejects mirrored or rotated repeats, so a shipped level never changes.
 - **Sound synthesized in code**: all 14 effects are built from sine waves and filtered noise, with no
   audio files, and play through SoundPool on Android and AVAudioPlayer on iOS.
+- **Ads, purchases and sign-in sit behind domain interfaces**, with fakes for debug builds:
+  - Google AdMob interstitials, after Google's consent form (UMP) and, on iOS, App Tracking
+    Transparency. When an ad is due is a pure, unit-tested policy.
+  - RevenueCat's Kotlin Multiplatform SDK, over Google Play Billing and StoreKit.
+  - Firebase Auth: Credential Manager for Google on Android, Sign in with Apple on iOS.
+- **Cloud saves over Firestore's REST API with Ktor** rather than the Firestore SDKs. One small
+  document per player needs only three calls. Every request carries the player's ID token, so the
+  security rules apply to it.
 - **One geometry for every icon**: a JVM tool draws the adaptive icon, iOS icon, splash and store
   art, including this cover, from the same shapes.
 
-{/* TODO: add Play Store / App Store links to `links` once the game is live. */}
+{/* TODO: add the App Store link once Apple approves it: https://apps.apple.com/app/id6843321482
+     (the schema in src/content.config.ts has no `appstore` key yet; add one, and its icon, first). */}
