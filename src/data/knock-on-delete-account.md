@@ -37,7 +37,7 @@ account and its saved stars within **30 days** and reply to confirm.
 - Your account: its ID, the service you signed in with, and the name and email address Apple or
   Google shared with us.
 - The stars saved to your account.
-- When you delete in the game: the stars and play log on that device too.
+- When you delete in the game: the stars on that device too (and, in version 1.0.0, its play log).
 - On other devices signed in to the account: they notice it's gone the next time they connect
   (usually within an hour) and go back to being a guest, without the account's stars.
 - If you signed in with Apple: Knock On's Sign in with Apple access.

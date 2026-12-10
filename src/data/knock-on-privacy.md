@@ -2,7 +2,7 @@
 
 # Privacy Policy — Knock On
 
-**Last updated: 6 December 2026**
+**Last updated: 10 December 2026**
 
 **You can play all of Knock On as a guest: your progress stays on your device unless you choose to sign in, which saves only your stars. Free players see ads from Google, and we never sell your information.**
 
@@ -20,9 +20,10 @@ To work, the game saves a little information on your device:
 - Your settings: whether sound and vibration are on.
 - Ad timing: how many levels you've cleared and when the last ad was, so ads don't come too often.
 - Whether you own Knock On Pro.
-- A play log: for each level you play, whether you cleared it, how long it took, and how many taps, hints, undos and restarts you used. It holds no names, IDs, dates or location.
 
-This stays on your device, except as the sections below describe. Uninstalling the game deletes it. While you're not signed in, Home \> Playtest log \> New tester deletes the play log and your stars on this device.
+This stays on your device, except as the sections below describe. Uninstalling the game deletes it. While you're not signed in, Profile \> Reset progress deletes your stars on this device.
+
+Version 1.0.0 also kept a play log on your device: for each level you played, whether you cleared it, how long it took, and how many taps, hints, undos and restarts you used. It held no names, IDs, dates or location, and left your device only if you shared it from Home \> Playtest log. In version 1.0.0, Home \> Playtest log \> New tester deleted the play log and your stars. Updating to version 1.0.1 or later deletes the play log.
 
 The game has no analytics and no crash reporting of its own.
 
@@ -64,7 +65,7 @@ Your account holds:
 - your name and email address, as Apple or Google share them with us. If you use Apple's Hide My Email, we get a relay address instead of your own;
 - your best stars on each level, and when they were last saved.
 
-That's all. Your play log, your settings and anything else about how you play stay on your device. We don't use your email address to contact you, only to find your account if you write to us, for example to delete it.
+That's all. Your settings and anything else about how you play stay on your device. We don't use your email address to contact you, only to find your account if you write to us, for example to delete it.
 
 Your account is stored with Firebase Authentication and Cloud Firestore, run by Google, in Google's data centre in Mumbai, India. To sign you in securely, Firebase also processes your IP address and information about your device. Firebase's privacy information: [https://firebase.google.com/support/privacy](https://firebase.google.com/support/privacy)
 
@@ -87,13 +88,13 @@ We don't sell your information, and we share it only as this policy describes:
 - Google, for ads (under Google's own privacy policy), and Firebase, which keeps your account for us if you sign in.
 - RevenueCat, which checks Pro purchases for us.
 - Apple or Google, when you sign in with them or buy Pro in their stores, under their own privacy policies.
-- People and apps you choose: Home \> Playtest log has Share and Copy buttons. Share opens your device's share sheet and sends the play log only to the app and people you pick. We don't receive it unless you send it to us.
+- People and apps you choose, in version 1.0.0 only: Home \> Playtest log had Share and Copy buttons. Share opened your device's share sheet and sent the play log only to the app and people you picked. We don't receive it unless you send it to us.
 - Your device's own backup (Google backup on Android, iCloud or a computer backup on iOS) may include the game's saved progress and settings, depending on your device settings. Google and Apple handle those backups under their own privacy policies, and we can't access them.
 - Authorities, if the law requires us to.
 
 ## 8. How long it's kept
 
-- On your device: until you uninstall the game or start over with New tester. Signing out removes the account's stars from the device.
+- On your device: until you uninstall the game. Your stars also go when you reset your progress (Profile \> Reset progress) or sign out, which removes the account's stars from the device.
 - Your account: until you delete it.
 - Purchase records at RevenueCat: for as long as Restore purchase needs them, unless you ask us to delete them.
 - Ad information: Google keeps it as its own policy describes.

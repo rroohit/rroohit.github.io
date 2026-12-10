@@ -24,12 +24,14 @@ Clear it in that many taps for 3 stars, with up to 2 taps more for 2 stars, and 
 taps for 1 star. The meter above the board shows the stars still on offer.
 
 ### Do undo and restart give my taps back?
-No. They're free to use, but every tap counts, including taps you undo or restart away. That keeps
-3 stars meaning "solved in the fewest taps".
+**Restart** gives you a fresh try: the board, the tap count and the stars on offer all go back to the
+start, and a hint you used before restarting no longer limits that level. **Undo** takes back the board
+but not the tap: undone taps still count. So 3 stars means one run solved in the fewest taps.
 
 ### What does a hint cost?
-A hint makes the best next block glow. Using one limits that level to 2 stars. If the board can't be
-cleared any more, the hint first takes you back to the last position that can.
+A hint makes the best next block glow. Using one limits that try to 2 stars; **Restart** starts a new
+try without the limit. If the board can't be cleared any more, the hint first takes you back to the last
+position that can.
 
 ### The game says I'm out of moves
 The blocks left can't all leave the board any more. Tap **Undo** or **Restart**, or take a **Hint**
@@ -69,9 +71,10 @@ with. Your account and the stars saved in it are deleted straight away, and this
 as a guest. Without the game, see [Delete your Knock On account](https://rroohit.github.io/knock-on/delete-account).
 
 ### How do I start over?
-On Home, scroll to the bottom and tap **Playtest log**, then **New tester**. This deletes your stars
-and play log on this device, and it can't be undone. If you're signed in, sign out first: your account
-keeps your best stars, so they would come back.
+Open **Profile** and tap **Reset progress**, then **Reset**. This deletes your stars on this device and
+takes you back to level 1, and it can't be undone. Your settings and Knock On Pro stay. The row is there
+while you play as a guest: if you're signed in, your account keeps your best stars, so sign out first.
+(Version 1.0.0 had this under **Playtest log → New tester** at the bottom of Home.)
 
 ### Does Knock On have ads?
 Yes, between levels. Once you've cleared a few levels, a full-screen ad sometimes appears after you
